@@ -52,8 +52,8 @@ svg{display:block;width:100%;overflow:visible}
 @keyframes un{from{transform:scaleY(0)}}@keyframes rn{from{left:-12%}to{left:112%}}@keyframes tn{0%,25%{transform:translateY(1.5cqw) rotate(-5deg)}40%,100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.f,.b,.u,.th,.fy,.bl{animation-duration:8s}}
 </style></head><body><div id="w"><div id="s"><div id="st"></div><div id="cap"></div><div id="pg"></div>
-<div id="c"><button id="bp" aria-label="prev">‹</button><button id="bt" aria-label="pause">❚❚</button><button id="bn" aria-label="next">›</button></div>
-<div id="rp" hidden><div><div>다시 보기</div><div style="font-size:2.6cqw;opacity:.85">点击重播这封信</div></div></div><div id="ov"></div></div></div>
+<div id="c"><button id="bm" aria-label="music">♪</button><button id="bp" aria-label="prev">‹</button><button id="bt" aria-label="pause">❚❚</button><button id="bn" aria-label="next">›</button></div>
+<div id="rp" hidden><div><div>다시 보기</div><div style="font-size:2.6cqw;opacity:.85">点击重播这封信</div></div></div><div id="ov"></div><audio id="au" src="music.mp3" loop preload="auto"></audio></div></div>
 <script>
 const $=i=>document.getElementById(i),q=x=>Math.abs(Math.sin(x*12.9898)*43758.5453)%1;
 const E=(x,y,w,h,c="",d=0,s="")=>`<div class="e ${c}" style="left:${x}%;top:${y}%;width:${w}cqw;animation-delay:${d}s;${s}">${h}</div>`;
@@ -108,15 +108,15 @@ function tick(dt){t+=dt;const c=SC[i],d=D(c),o=c.o??.5,n=c.t.length,k=t<o?-1:Mat
 if(k!=ln){ln=k;$("cap").innerHTML=k<0?"":`<b class="ko">${c.t[k][0]}</b><span class="zh">${c.t[k][1]}</span>`}
 if(t>d-.7)$("st").firstChild.classList.add("out");
 [...$("pg").children].forEach((e,j)=>e.firstChild.style.width=j<i?"100%":j==i?Math.min(100,t/d*100)+"%":"0");
-if(t>=d&&dt){if(i<N-1)go(i+1);else{pl=false;$("rp").hidden=false}}}
+if(t>=d&&dt){if(i<N-1)go(i+1);else{pl=false;$("au").pause();$("rp").hidden=false}}}
 function go(n){i=n;t=0;ln=-2;$("rp").hidden=true;const c=SC[i],d=document.createElement("div");d.className="sc a"+i%3;d.style.background=c.bg;d.innerHTML=c.v();$("st").replaceChildren(d);tick(0)}
-function ps(v){pl=v;$("s").classList.toggle("ps",!v);$("bt").textContent=v?"❚❚":"▶"}
+function ps(v){pl=v;const a=$("au");v?a.play().catch(()=>{}):a.pause();$("s").classList.toggle("ps",!v);$("bt").textContent=v?"❚❚":"▶"}
 const nav=n=>{go(Math.max(0,Math.min(N-1,n)));ps(true)};
 setInterval(()=>pl&&tick(.1),100);
 $("ov").innerHTML=B(40)+`<div class="ovc"><div class="f" style="width:15cqw;margin-bottom:-3cqw;position:relative;z-index:1">${W("t")}</div><div class="env"></div><h1>Happy Jaehyun Day</h1><p>열어보기<br><small>点开这封信</small></p></div>`;
 $("ov").onclick=()=>{$("ov").style.opacity=0;setTimeout(()=>$("ov").remove(),700);nav(0)};
 $("rp").onclick=()=>nav(0);
-$("bp").onclick=()=>nav(i-1);$("bn").onclick=()=>nav(i+1);$("bt").onclick=()=>ps(!pl);
+$("bp").onclick=()=>nav(i-1);$("bn").onclick=()=>nav(i+1);$("bt").onclick=()=>ps(!pl);$("bm").onclick=()=>{const a=$("au");a.muted=!a.muted;$("bm").style.opacity=a.muted?.4:1};
 $("s").onclick=e=>{if(e.target.closest("#c,#rp,#ov"))return;const x=e.clientX-$("s").getBoundingClientRect().left,w=$("s").offsetWidth;x<w*.3?nav(i-1):x>w*.7?nav(i+1):ps(!pl)};
 document.onkeydown=e=>{if(e.key=="ArrowRight")nav(i+1);if(e.key=="ArrowLeft")nav(i-1);if(e.key==" "){e.preventDefault();ps(!pl)}};
 </script></body></html>
